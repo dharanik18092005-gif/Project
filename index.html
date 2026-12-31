@@ -1,9 +1,633 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dairy Health | Monitoring Console</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7f8;color:#17332e;font:15px system-ui,sans-serif}header{background:#fff;border-bottom:1px solid #dce5e2;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:22px}h2{font-size:19px}small,.muted{color:#637972}main{max-width:1250px;margin:auto;padding:26px 20px}button,select{font:inherit;border:1px solid #c8d9d3;border-radius:8px;background:white;color:#17332e;padding:10px 15px;cursor:pointer}button.primary{background:#176b53;color:white;border-color:#176b53}.toolbar,.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.pill{border-radius:20px;background:#e1f0e9;padding:7px 12px;font-size:12px;font-weight:700}.hero{background:#173f36;color:white;padding:24px;border-radius:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:18px}.hero small{color:#b8d8ce}.hero h2{font-size:30px;margin:7px 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.card,.panel{background:white;border:1px solid #dce5e2;border-radius:12px;padding:20px}.card strong{display:block;font-size:29px;margin:12px 0 4px;font-variant-numeric:tabular-nums}.split{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:18px}.panel{min-width:0}.alert{padding:12px 0;border-bottom:1px solid #e6eeeb;line-height:1.5}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{padding:12px;border-bottom:1px solid #e6eeeb}th{font-size:12px;color:#637972}canvas{width:100%;height:240px}footer{padding:20px 0;color:#637972;font-size:13px;line-height:1.6}.risk{font-size:26px;font-weight:700}.notice{padding:12px 15px;background:#fff5df;border:1px solid #eed6a2;border-radius:8px;margin-bottom:18px;color:#77521b}@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.card{padding:15px}.card strong{font-size:24px}}@media(max-width:360px){.cards{grid-template-columns:1fr}}
-
-:root{--ink:#142d35;--muted:#647780;--line:#e0e8eb;--accent:#087f70}body{background:#f5f7fa;color:var(--ink);font:14px/1.55 system-ui,sans-serif}header{position:sticky;top:0;z-index:5;padding:16px 28px 16px 264px;background:#fff;border-color:var(--line)}header h1{font-size:18px;letter-spacing:-.4px}main{max-width:1600px;margin-left:236px;padding:30px 28px}.sidebar{position:fixed;inset:0 auto 0 0;width:236px;background:#112e36;color:#dce9eb;padding:26px 18px;z-index:10;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 30px}.brand svg{width:34px;height:34px;background:#087f70;border-radius:9px;padding:7px}.brand b{font-size:19px;color:white}.brand small{display:block;color:#a5bfc3;font-size:11px}.navlabel{font-size:10px;letter-spacing:1.6px;color:#9ab4ba;padding:12px}.sidebar a{display:flex;align-items:center;gap:12px;padding:12px;color:#dce9eb;text-decoration:none;border-radius:7px;margin:3px 0}.sidebar a:hover,.sidebar a:first-of-type{background:#244750;color:white}.sidebar svg{width:19px;height:19px;flex-shrink:0}.sidebar .brand svg{width:36px;height:36px}.sidefoot{margin-top:auto;padding:14px 10px;border-top:1px solid #35515a;font-size:12px;color:#a5bfc3}.toolbar h2{font-size:27px;letter-spacing:-.8px}.hero{background:#fff;color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:24px}.hero small{color:var(--muted)}.hero h2{font-size:29px}.card,.panel{border-color:var(--line);border-radius:10px;box-shadow:0 2px 4px #102e3605}.card strong{font-size:30px;letter-spacing:-1px}.card small:first-child{font-weight:600}.card small:first-child:before{content:'';display:block;width:28px;height:4px;background:#087f70;border-radius:2px;margin-bottom:14px}.panel h2{font-size:17px}.notice{background:#fff;border-color:#dce5e8;color:#53646c;border-left:3px solid #d69c38;font-size:13px}.pill{background:#e9f5f1;color:#087565}.primary{background:#087f70!important;border-color:#087f70!important}button:hover{filter:brightness(.96)}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #6dbeb1;outline-offset:2px}th{background:#f5f7fa;text-transform:uppercase;letter-spacing:.4px;font-size:10px}section{scroll-margin-top:100px}.menu{display:none}.risk{font-size:25px}.hero>div:last-child{border-left:1px solid var(--line);padding-left:24px;min-width:240px}.split{grid-template-columns:minmax(0,2fr) minmax(230px,1fr)}@media(max-width:1100px){.cards{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}}@media(max-width:760px){header{padding:12px 16px}.menu{display:inline-flex;align-items:center;justify-content:center;padding:8px}.sidebar{transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0);box-shadow:0 0 0 100vmax #0005}main{margin:0;padding:20px 14px}.hero>div:last-child{border-left:0;padding-left:0}.toolbar h2{font-size:23px}header small{display:none}}@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}
-</style></head><body><aside class="sidebar" id="sidebar"><div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg><div><b>DairySense</b><small>HEALTH MONITORING</small></div></div><button id="closeNav" class="menu" aria-label="Close navigation">Close menu</button><div class="navlabel">WORKSPACE</div><a href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</a><a href="#trends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg>Sensor trends</a><a href="#notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>Alerts</a><a href="#history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a><div class="sidefoot">ECE Research Prototype<br>IoT &amp; predictive analytics<br>Not a diagnostic device</div></aside><header><button class="menu" id="menu" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><div><h1>Dairy Health Monitor</h1><small>IoT research prototype · Bovine mastitis risk estimation</small></div><span class="pill" id="connection">Demo mode</span></header><main id="overview"><div class="toolbar"><div><h2>Monitoring overview</h2><small id="updated">Simulated demonstration</small></div><div><button id="demo" class="primary">Simulation</button> <button id="live">Firebase live</button></div></div><div class="notice" id="notice">SIMULATED DATA — not measurements from a cow. Risk estimates are illustrative, not diagnostic.</div><section class="hero"><div><small>REGISTERED ANIMAL</small><h2>Cow <span id="cow">101</span></h2><small>RFID <span id="rfid">5500856B4C</span> · <span id="collar">Collar online</span></small></div><div><small>EXPERIMENTAL RISK ESTIMATE</small><div class="risk" id="risk">—</div><small id="riskSource">Illustrative rule-based model</small></div></section><div class="cards" id="cards"></div><div class="split"><section class="panel" id="trends"><div class="sectionhead"><h2>Sensor trends</h2><select id="metric"><option value="udderTemperature">Udder temperature</option><option value="milkTemperature">Milk temperature</option><option value="ec">Milk EC</option><option value="activityScore">Activity</option></select></div><canvas id="chart" aria-label="Historical sensor readings"></canvas></section><section class="panel" id="notifications"><h2>Monitoring alerts</h2><div id="alerts"></div></section></div><section class="panel" id="history"><div class="sectionhead"><h2>Monitoring history</h2><button id="export">Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Time</th><th>Udder °C</th><th>Milk °C</th><th>EC mS/cm</th><th>Activity</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div></section><footer>Decision support prototype only. Veterinary examination and appropriate milk testing are required for diagnosis. Live risk is unavailable until a validated prediction service supplies a fresh result. Simulation does not write to Firebase.</footer></main><script type="module">
-const $=id=>document.getElementById(id);function menu(open){$('sidebar').classList.toggle('open',open);$('menu').setAttribute('aria-expanded',String(open))} $('closeNav').onclick=()=>menu(false);$('menu').onclick=()=>menu(!$('sidebar').classList.contains('open'));document.querySelectorAll('.sidebar a').forEach(a=>a.onclick=()=>menu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});let mode='demo',history=[],current=null, prediction=null,unsubs=[],generation=0,dbConnected=false;const metrics=[['udderTemperature','Udder temperature','°C'],['milkTemperature','Milk temperature','°C'],['ec','Milk conductivity','mS/cm'],['activityScore','Cow activity','/100']];const valid=v=>typeof v==='number'&&Number.isFinite(v);const fmt=(v,n=1)=>valid(v)?v.toFixed(n):'—';const time=v=>valid(v)?new Date(v).toLocaleString():'—';const fresh=p=>p&&valid(p.updatedAt)&&Date.now()-p.updatedAt<30000&&p.updatedAt<=Date.now()+5000;function demoRisk(p){let n=Number(p.udderTemperature>38)+Number(p.ec>6)+Number(p.activityScore<25);return ['Low','Medium','High','High'][n]};function render(){let p=current||{};let online=mode==='demo'||(dbConnected&&fresh(p));let active=mode==='demo'||(online&&p.active===true&&p.hasReading===true);$('demo').classList.toggle('primary',mode==='demo');$('live').classList.toggle('primary',mode==='live');$('connection').textContent=mode==='demo'?'Simulation':online?'Live · connected':'Live · waiting / stale';$('updated').textContent='Last update: '+time(p.updatedAt);$('cow').textContent=p.cowId??101;$('rfid').textContent=p.rfid??'5500856B4C';$('collar').textContent=active&&p.collarOnline?'Collar online':'Collar unavailable';$('cards').replaceChildren();for(let [key,label,unit] of metrics){let c=document.createElement('div');c.className='card';let a=document.createElement('small');a.textContent=label;let b=document.createElement('strong');b.textContent=active?fmt(p[key],key==='ec'?2:1):'—';let d=document.createElement('small');d.textContent=key==='ec'&&p.ecCalibrated===false?(p.ecEstimated?'Estimated EC · ':'EC unavailable · ')+fmt(p.ecRawMV,0)+' mV':unit;c.append(a,b,d);$('cards').append(c)}let r=mode==='demo'?demoRisk(p):active&&p.ecCalibrated&&p.collarOnline&&metrics.every(([k])=>valid(p[k]))&&fresh(prediction)&&prediction.sourceUpdatedAt===p.updatedAt&&['Low','Medium','High'].includes(prediction.riskLevel)?prediction.riskLevel:'Unavailable';$('risk').textContent=r;$('risk').style.color=({Low:'#087565',Medium:'#986100',High:'#b42318'})[r]||'#647780';$('riskSource').textContent=mode==='demo'?'Illustrative thresholds · not validated':r==='Unavailable'?'Awaiting fresh Python prediction':'External prediction · research only';let alerts=[];if(!active)alerts.push('No fresh active cow reading.');if(p.ecCalibrated===false)alerts.push(p.ecEstimated?'EC is an uncalibrated water-model estimate; not valid for milk prediction.':'EC unavailable or uncalibrated.');if(!p.collarOnline)alerts.push('Wireless collar unavailable.');if(p.buzzer)alerts.push('Hardware buzzer active.');if(r==='High'||r==='Medium')alerts.push(r+' experimental risk — review readings.');if(p.monitorStatus)alerts.push(p.monitorStatus);$('alerts').replaceChildren();for(let s of alerts.length?alerts:['No current alerts']){let d=document.createElement('div');d.className='alert';d.textContent=s;$('alerts').append(d)}$('rows').replaceChildren();for(let x of history.slice(-60).reverse()){let tr=document.createElement('tr');for(let v of [time(x.updatedAt),fmt(x.udderTemperature),fmt(x.milkTemperature),fmt(x.ec,2),fmt(x.activityScore),x.monitorStatus||'—']){let td=document.createElement('td');td.textContent=v;tr.append(td)}$('rows').append(tr)}draw()}
-function draw(){let c=$('chart'),w=c.clientWidth,h=240,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;let ctx=c.getContext('2d');ctx.scale(d,d);let key=$('metric').value, data=history.slice(-60),values=data.map(x=>x[key]).filter(valid);ctx.font='12px system-ui';ctx.fillStyle='#637972';if(!values.length){ctx.fillText('No history available',20,40);return}let lo=Math.min(...values),hi=Math.max(...values);if(hi===lo){lo-=1;hi+=1}let left=48,right=w-15,top=15,bottom=h-30;for(let i=0;i<=4;i++){let y=top+(bottom-top)*i/4;ctx.strokeStyle='#e4ece8';ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText((hi-(hi-lo)*i/4).toFixed(1),0,y+4)}ctx.strokeStyle='#176b53';ctx.lineWidth=2;ctx.beginPath();let started=false;data.forEach((x,i)=>{if(!valid(x[key])){started=false;return}let px=left+(right-left)*i/Math.max(1,data.length-1),py=bottom-(x[key]-lo)/(hi-lo)*(bottom-top);if(started)ctx.lineTo(px,py);else ctx.moveTo(px,py);started=true});ctx.stroke();ctx.fillText('Oldest',left,h-8);ctx.fillText('Latest',right-35,h-8)}
-let tick=0;function simulate(){tick++;let wave=Math.sin(tick/9);current={cowId:101,rfid:'5500856B4C',active:true,hasReading:true,udderTemperature:37.4+wave*1.2,milkTemperature:36.8+wave*.7,ec:5.3+wave*1.1,activityScore:50-wave*32,collarOnline:true,ecCalibrated:true,monitorStatus:'SIMULATED',updatedAt:Date.now()};history.push(current);history=history.slice(-120);render()}function stop(){generation++;unsubs.forEach(f=>f());unsubs=[];history=[];current=null;prediction=null;dbConnected=false} $('demo').onclick=()=>{stop();mode='demo';$('notice').textContent='SIMULATED DATA — not measurements from a cow. Risk estimates are illustrative, not diagnostic.';simulate()};let appPromise;async function connect(){stop();mode='live';let g=generation;$('notice').textContent='Connecting to Firebase using anonymous authentication…';render();try{appPromise??=Promise.all([import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js')]).then(async ([a,b,c])=>{let app=a.initializeApp({apiKey:'AIzaSyDUOavm2eBcSMFHF3D09eFY7JILeExf0BE',authDomain:'project-42413.firebaseapp.com',databaseURL:'https://project-42413-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'project-42413',appId:'1:471392424618:web:fc2782be05a4778b36b6d3'});let auth=b.getAuth(app);await b.signInAnonymously(auth);return [c,c.getDatabase(app)]});let [c,db]=await appPromise;if(g!==generation)return;let error=e=>{if(g===generation){$('notice').textContent='Firebase error: '+e.message;dbConnected=false;render()}};let listen=(ref,fn)=>unsubs.push(c.onValue(ref,s=>{if(g===generation){fn(s.val());render()}},error));listen(c.ref(db,'.info/connected'),v=>dbConnected=v===true);listen(c.ref(db,'cows/101/live'),v=>current=v);listen(c.query(c.ref(db,'cows/101/history'),c.limitToLast(120)),v=>history=Object.values(v||{}).sort((a,b)=>(a.updatedAt||0)-(b.updatedAt||0)));listen(c.ref(db,'cows/101/prediction'),v=>prediction=v);$('notice').textContent='LIVE MODE — Firebase data only. Missing or stale readings are not replaced with simulated values.'}catch(e){appPromise=null;if(g===generation)$('notice').textContent='Connection failed: '+e.message}}$('live').onclick=connect;$('metric').onchange=draw;window.addEventListener('resize',draw);$('export').onclick=()=>{let keys=['updatedAt','udderTemperature','milkTemperature','ec','activityScore','monitorStatus'];let csv=['mode,'+keys.join(','),...history.map(p=>[mode,...keys.map(k=>p[k]??'')].map(v=>'"'+String(v).replaceAll('"','""')+'"').join(','))].join('\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));let a=document.createElement('a');a.href=url;a.download='dairy-'+mode+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};simulate();setInterval(()=>mode==='demo'?simulate():render(),2000);
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103e35">
+<title>DairySense | Cow health monitoring</title>
+<style>
+:root{--ink:#153932;--muted:#60756e;--green:#117753;--line:#dfe7e1;--bg:#f4f7f3;--accent:#caf29f;--gold:#ac5b07;--red:#ba3c37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,select,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button,select{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-weight:600;font-size:13px;min-height:40px}
+button:hover,select:hover{border-color:#83aa98}
+:focus-visible{outline:3px solid #41af92;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3vw,32px);letter-spacing:-1.1px;line-height:1.2}
+h2{font-size:18px;letter-spacing:-.45px;line-height:1.3}
+small,.muted{color:var(--muted);font-size:13px}
+.wrap{width:min(1220px,92%);margin:auto}
+.flex,.brand,.switch,nav,.pill,.icbtn{display:flex;align-items:center;gap:9px}
+.split{justify-content:space-between}
+header{background:#103e35;color:#fff}
+.bar{min-height:74px;gap:36px}
+.brand{font-size:23px;font-weight:720;letter-spacing:-.95px}
+.brand>span span{color:var(--accent)}
+.icon{width:19px;height:19px;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav{gap:26px;margin-right:auto}
+nav a{font-weight:500;color:#c9dcd5;line-height:72px;border-bottom:3px solid transparent;font-size:14px}
+nav a:hover,nav a.active{color:var(--accent);border-color:var(--accent)}
+.switch{gap:2px;border:1px solid #ffffff30;border-radius:11px;padding:4px;background:#0b342d}
+.switch button{background:none;border:0;min-height:34px;color:#cce1d8;padding:6px 13px;border-radius:7px}
+.switch button[aria-pressed=true]{background:var(--accent);color:#173d2d}
+.switch .icon{width:16px}
+main{padding:28px 0 18px}
+.lead{margin-bottom:22px;flex-wrap:wrap;gap:15px}
+.lead p{margin-top:6px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:2px}
+#status{color:var(--green);font-weight:600}
+.sep{padding:0 7px;opacity:.6}
+#controls{gap:8px}
+#controls label{margin-right:3px;font-size:13px;color:var(--muted)}
+#controls button{color:var(--green)}
+.grid{display:grid;gap:18px;margin-bottom:18px}
+.hero{grid-template-columns:1.12fr 1fr}
+.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 3px 6px #15382f03}
+.profile{position:relative;isolation:isolate;overflow:hidden;background:#103f36;color:#fff;border:0;padding:24px 26px;display:flex;flex-direction:column;justify-content:center;min-height:200px}
+.scene{position:absolute;bottom:0;right:0;height:100%;width:100%;max-width:660px;z-index:-2}
+.profile:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#103f36 0%,#103f36eb 27%,#103f3600 62%);z-index:-1}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.55px;text-transform:uppercase}
+.profile .eyebrow{color:#c4e79c}
+.profile h2{font-size:38px;letter-spacing:-1.5px;margin:4px 0}
+.rfid{color:#e0eee2;font-size:13px;letter-spacing:.3px}
+.pill{border-radius:30px;display:inline-flex;padding:5px 11px;background:#e9f6ec;color:#18644b;font-size:12px;font-weight:600;width:fit-content;gap:6px}
+.profile .pill{margin-top:22px;color:#f3ffdf;background:#123e34bc;border:1px solid #ffffff40}
+.pill .icon{width:15px;height:15px}
+#riskBox{display:flex;flex-direction:column;justify-content:space-between;gap:13px}
+.link{font-size:13px;color:var(--green);padding:0;background:none;border:0;min-height:25px}
+.link:hover{text-decoration:underline}
+.riskBody{gap:20px}
+.gauge{width:38%;max-width:175px;flex:none}
+.gauge svg{display:block;width:100%}
+#needle{transition:transform .5s;transform-origin:100px 96px}
+#risk{font-size:29px;line-height:1.15;letter-spacing:-1px;margin-bottom:5px}
+#explain{font-size:13px;line-height:1.45;color:#4a625a;overflow-wrap:anywhere}
+#basis{border-top:1px solid var(--line);padding-top:11px;font-size:12px;color:var(--muted)}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metric{text-align:left;padding:17px 19px;font-weight:400;transition:box-shadow .2s}
+.metric:hover{box-shadow:0 3px 12px #1344310d}
+.metric.selected{border-color:var(--tint);box-shadow:inset 0 0 0 .5px var(--tint)}
+.metric .label{font-weight:600;color:#35564d;font-size:14px;gap:10px}
+.tile{width:35px;height:35px;background:var(--wash);color:var(--tint);border-radius:11px;display:grid;place-items:center;flex:none}
+.read{font-size:33px;font-weight:650;letter-spacing:-1.15px;line-height:1.3;white-space:nowrap}
+.unit{font-size:14px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:4px}
+.valrow{margin:12px 0 6px;gap:4px}
+.spark{height:40px;width:39%;min-width:34px}
+.caption{font-size:12px;color:var(--muted)}
+.analytics{grid-template-columns:1.95fr 1fr}
+.charthead{flex-wrap:wrap;gap:10px}
+#ranges{background:#f2f6f3;border-radius:9px;padding:3px;display:flex}
+#ranges button{font-size:12px;padding:5px 11px;min-height:30px;background:none;border:0;color:var(--muted);border-radius:7px}
+#ranges button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 4px #173c3220}
+#legend{margin:13px 0 7px;font-size:12px;color:var(--muted);flex-wrap:wrap;gap:16px}
+.swatch{display:inline-block;height:3px;width:15px;vertical-align:middle;margin-right:6px;border-radius:5px}
+#plot{position:relative;height:205px}
+#chart{display:block;width:100%;height:100%}
+#tip{position:absolute;background:#123a32;color:white;border-radius:9px;padding:9px 13px;top:0;pointer-events:none;font-size:12px;white-space:pre-line}
+#alerts .pill{background:#f0f4ee;color:#43685a}
+.event{display:flex;gap:12px;padding:16px 0;align-items:flex-start}
+.event+.event{border-top:1px solid #e9eee9}
+.event:last-child{padding-bottom:0}
+.event b{display:block;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.event small{font-size:12px;display:block;margin-top:4px;overflow-wrap:anywhere}
+.event time{color:var(--muted);font-size:11px;margin-left:auto;padding-top:2px;white-space:nowrap}
+#history{scroll-margin-top:12px}
+.scroll{overflow:auto;margin:17px -22px 0}
+table{width:100%;text-align:left;border-collapse:collapse;white-space:nowrap;font-size:13px}
+td,th{padding:12px 22px;border-bottom:1px solid #ebefeb}
+th{color:var(--muted);font-size:12px;font-weight:600;background:#f7f9f6}
+tr:hover{background:#fafbf9}
+#pager{margin-top:16px}
+#pager button{min-height:32px;padding:5px 10px}
+button:disabled{opacity:.45;cursor:default}
+footer{padding:22px 0 35px;color:var(--muted);font-size:12px}
+dialog{width:min(460px,92vw);border-radius:20px;border:0;color:var(--ink);padding:26px;box-shadow:0 24px 70px #103e3540}
+dialog::backdrop{background:#0c312996}
+dialog p,dialog ul{margin-top:14px;color:#48645b;line-height:1.7}
+dialog ul{padding-left:19px}
+[hidden]{display:none!important}
+@media(max-width:1050px){
+.grid{gap:13px;margin-bottom:13px}.panel{padding:17px}.scroll{margin-inline:-17px}.bar{gap:24px}nav{gap:17px}
+.riskBody{gap:12px}.analytics{grid-template-columns:1.65fr 1fr}.metric .label{font-size:13px;gap:7px}.read{font-size:27px}.spark{width:32%}.unit{font-size:12px}
+}
+@media(max-width:850px){
+.hero,.analytics{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}
+.bar{flex-wrap:wrap;gap:0;justify-content:space-between;padding-top:13px}nav{order:3;width:100%;gap:25px}nav a{line-height:46px;font-size:13px}
+.profile{padding:23px;min-height:234px}.riskBody{gap:24px}.spark{width:42%}.read{font-size:31px}.profile:after{background:linear-gradient(90deg,#103f36 0%,#103f36cc 32%,transparent 61%)}.analytics .panel{padding:20px}
+}
+@media(max-width:540px){
+.wrap{width:93%}.brand{font-size:19px;gap:5px}.brand svg{width:32px}.switch button{font-size:12px;padding:5px 9px}.switch .icon{display:none}
+nav{justify-content:space-around;gap:4px}.lead{margin-bottom:15px}.lead p{font-size:12px}main{padding-top:20px}
+#controls{width:100%}#scenario{flex:1;min-width:0}.grid{gap:10px;margin-bottom:10px}.panel{border-radius:15px}
+.profile{min-height:174px;padding:17px}.profile h2{font-size:30px}.profile .pill{font-size:11px;margin-top:16px}.rfid{font-size:11px}
+.scene{width:110%;right:-5%;max-width:486px}.riskBody{gap:14px}#risk{font-size:24px}.metric{padding:13px 11px}.tile{width:29px;height:29px;border-radius:9px}
+.metric .label{font-size:12px;line-height:1.2}.valrow{align-items:start;flex-direction:column;margin:9px 0 4px}.read{font-size:27px}.spark{width:100%;height:29px}.caption{font-size:11px}
+.analytics .panel{padding:16px}.charthead{gap:8px}#ranges button{padding-inline:8px}#metric{width:100%}#plot{height:186px}
+#legend{gap:10px;font-size:11px}h2{font-size:16px}.icbtn{padding:8px 10px;font-size:12px}footer{display:block!important}footer span{display:block;margin-bottom:5px}
+}
+@media(max-width:370px){.switch button{padding:4px 6px;font-size:11px}.brand{font-size:17px}.scene{right:-9%}.headerText{font-size:15px}.profile .eyebrow{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap flex bar">
+    <a class="brand" href="#overview" aria-label="DairySense home">
+      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+        <rect width="40" height="40" rx="13" fill="#caf29f"/>
+        <g fill="none" stroke="#103e35" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+          <path d="M12 14Q11 10 13 7q1 5 7 4t7-4q2 3 1 7c5-2 7 0 7 0q-2 6-7 5l-1 8H13l-1-8q-5 1-7-5 3-2 7 0Z"/>
+          <rect x="12" y="23" width="16" height="9" rx="4.5" fill="#caf29f"/>
+          <path d="M17 27v1m6-1v1m-7-10v1m8-1v1"/>
+        </g>
+      </svg><span>Dairy<span>Sense</span></span>
+    </a>
+    <nav aria-label="Dashboard sections"><a class="active" href="#overview">Overview</a><a href="#trends">Sensor trends</a><a href="#history">History</a></nav>
+    <div class="switch" role="group" aria-label="Data source">
+      <button id="demo" aria-pressed="true">Simulation</button>
+      <button id="live" aria-pressed="false">Firebase Live</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="overview">
+  <div class="lead flex split">
+    <div><h1>Health overview</h1><p class="muted"><span id="status" role="status"></span><span class="sep">·</span><span id="updated"></span></p></div>
+    <div class="flex" id="controls">
+      <label for="scenario">Demo risk</label>
+      <select id="scenario"><option value="auto">Auto cycle</option><option>Low</option><option>Medium</option><option>High</option></select>
+      <button class="icbtn" id="pause"></button>
+    </div>
+    <button hidden id="retry">Reconnect Firebase</button>
+  </div>
+  <section class="grid hero" aria-label="Cow summary">
+    <article class="panel profile">
+      <svg class="scene" viewBox="0 0 610 218" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#418775"/><stop offset=".67" stop-color="#c8df9b"/></linearGradient>
+          <linearGradient id="grass" x2=".3" y2="1"><stop stop-color="#92bd5c"/><stop offset="1" stop-color="#358352"/></linearGradient>
+          <g id="tree"><path fill="#26715c" d="M0 0Q-22 0-11-29Q1-60 10-29Q22 0 0 0Z"/><path stroke="#165343" stroke-width="3" d="M0 9v-32"/></g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0H610V218H0Z"/>
+        <circle cx="520" cy="64" r="44" fill="#ffeaa5"/>
+        <g fill="#fff7cd" opacity=".47"><path d="M299 53q5-9 15-7 12-21 32-4 18-1 21 11Z"/><path d="M506 38q7-8 19-8 13-20 32 0 14-5 25 8Z"/></g>
+        <path fill="#75ac7d" d="M80 115Q210 42 328 91T532 89Q579 65 610 71V218H0Z"/>
+        <path fill="#4c9268" d="M0 80Q210 50 340 112Q425 140 610 87V218H0Z"/>
+        <path fill="#bad475" d="M0 123Q265 95 431 137Q533 111 610 113V218H0Z"/>
+        <g transform="translate(549 97)">
+          <path fill="#f0dfae" d="M0 8 14-6 27 8V24H0Z"/><path fill="#cf8557" d="M27 8H48V24H27Z"/>
+          <path fill="#914e39" d="M-4 9 13-9H37L51 9H25L13-4 0 10Z"/>
+          <path fill="#694932" d="M8 24V13H18V24ZM32 12H37V17H32Z"/>
+        </g>
+        <use href="#tree" transform="translate(535 117) scale(.68)"/><use href="#tree" transform="translate(604 119) scale(1.3)"/>
+        <use href="#tree" transform="translate(320 113) scale(.8)"/><use href="#tree" transform="translate(303 114) scale(1.2)"/>
+        <path fill="url(#grass)" d="M0 196Q214 89 417 140T610 145V218H0Z"/>
+        <path fill="#509755" d="M0 155Q275 239 610 129V218H0Z"/>
+        <path fill="#26754d" d="M0 172Q318 146 498 189Q566 202 610 177V218H0Z"/>
+        <g stroke="#f3de9d" stroke-width="3" opacity=".8"><path d="M525 141 610 136M525 150 610 145M542 135V158M575 132V155M605 130V153"/></g>
+        <g transform="translate(320 34) scale(.91)">
+          <ellipse cx="135" cy="172" rx="107" ry="9" fill="#174332" opacity=".48"/>
+          <!-- Holstein with an ear tag and wireless collar -->
+          <path d="M54 60Q39 63 36 96T19 135" stroke="#1d322e" stroke-width="5" fill="none"/>
+          <path d="M24 122Q8 129 13 150L26 132Z" fill="#172f2d"/>
+          <path fill="#b9c6af" d="M84 96 90 136 103 164 101 170H90L72 135 60 105ZM161 98 160 126 146 163 148 170H160L174 134 182 98Z"/>
+          <path fill="#e7a48c" d="M62 108Q66 138 99 127L105 110Z"/><path stroke="#e7a48c" stroke-width="5" stroke-linecap="round" d="M78 125v8m13-9v8"/>
+          <path fill="#fff9e7" d="M49 60Q60 48 91 53Q139 59 174 45L193 28 215 62 194 96Q191 112 184 115L187 165 193 171H176L164 115Q132 128 91 115L70 136 59 168 62 172H44L54 132 46 94Q41 76 49 60Z"/>
+          <path fill="#182e2b" d="M49 60Q60 48 91 53L89 75Q100 97 79 104L69 120 52 122 46 94Q41 76 49 60ZM109 55Q139 59 174 45L166 70Q158 84 145 83Q131 108 118 92Q120 76 110 69ZM164 115Q152 106 164 95L182 81 194 96Q191 112 184 115L185 133 170 134ZM46 164H60L64 173H43ZM175 165H188L195 173H176Z"/>
+          <path fill="#223632" d="M169 47 197 21 220 52 193 97Q172 81 169 47Z"/>
+          <path fill="none" stroke="#ec9837" stroke-width="7" d="M175 40Q176 69 201 80"/>
+          <rect x="185" y="69" width="15" height="16" rx="4" fill="#1e5046" transform="rotate(-25 192 75)"/>
+          <path d="M193 30Q174 8 157 19Q157 36 185 38M222 28Q243 7 257 16Q252 34 231 36" fill="#172c29"/>
+          <path d="M193 22Q180 21 182 5Q188 15 202 16M221 18Q234 16 235 3Q240 14 229 24" fill="#f9e9bd"/>
+          <path d="M187 29Q193 10 216 15Q237 18 235 40L226 68 201 68Z" fill="#fffae9"/>
+          <path d="M187 29Q193 10 209 15L205 33 201 49 194 49ZM222 17Q239 21 235 40L229 55 219 41Z" fill="#192b29"/>
+          <g fill="#fef6de"><circle cx="198" cy="36" r="2.7"/><circle cx="227" cy="36" r="2.7"/></g>
+          <ellipse cx="214" cy="64" rx="18" ry="11" fill="#edb29a"/>
+          <g fill="#794d43"><ellipse cx="206" cy="62" rx="2.4" ry="3"/><ellipse cx="222" cy="62" rx="2.4" ry="3"/></g>
+          <path d="M170 28H180V42H170Z" fill="#ffc44b"/>
+        </g>
+        <path fill="#1a6447" d="M0 200Q195 168 297 199T610 196V218H0Z"/>
+        <path stroke="#c0db7c" stroke-width="2" fill="none" d="m310 184-5-10m5 10 2-14m0 14 6-7m220 11-3-11m4 11 5-14m29 26-7-16m8 15 2-21m0 21 6-12"/>
+      </svg>
+      <div class="eyebrow" id="source">Simulated cow</div>
+      <h2>Cow 101</h2>
+      <div class="rfid flex"><span data-icon="tag"></span>RFID 5500856B4C</div>
+      <div class="pill" id="collar"></div>
+    </article>
+    <article class="panel" id="riskBox">
+      <div class="flex split"><h2 id="assessment">Mastitis risk estimate</h2><button class="link flex" id="details"><span data-icon="info"></span>How it works</button></div>
+      <div class="flex riskBody">
+        <div class="gauge" id="gauge">
+          <svg viewBox="0 0 200 114" aria-hidden="true">
+            <g stroke-width="18" fill="none"><path d="M16 96A84 84 0 0 1 55 25" stroke="#49b580"/><path d="M60 22A84 84 0 0 1 140 22" stroke="#f1b44c"/><path d="M145 25A84 84 0 0 1 184 96" stroke="#e87a6e"/></g>
+            <g id="needle" fill="#153932"><path d="M93 96 100 28 107 96Z"/><circle cx="100" cy="96" r="10"/><circle cx="100" cy="96" r="4" fill="white"/></g>
+          </svg>
+        </div>
+        <div><h3 id="risk" aria-live="polite"></h3><p id="explain"></p></div>
+      </div>
+      <div id="basis"></div>
+    </article>
+  </section>
+  <section class="grid cards" id="cards" aria-label="Sensor readings. Select a card to chart its history."></section>
+  <section class="grid analytics" id="trends">
+    <article class="panel">
+      <div class="charthead flex split">
+        <h2>Sensor trends</h2>
+        <select id="metric" aria-label="Chart measurement"><option value="temp">Temperatures</option></select>
+        <div id="ranges" role="group" aria-label="Number of latest samples"><button>20</button><button aria-pressed="true">60</button><button>120</button></div>
+      </div>
+      <div class="flex" id="legend"></div>
+      <div id="plot"><canvas id="chart" role="img" aria-label="Recent sensor readings, also available in history"></canvas><div id="tip" hidden></div></div>
+    </article>
+    <article class="panel" id="alerts"><div class="flex split"><h2>Recent alerts</h2><span class="pill" id="alertSource"></span></div><div id="events" aria-live="polite"></div></article>
+  </section>
+  <section class="panel" id="history">
+    <div class="flex split"><div><h2>Monitoring history</h2><small id="total"></small></div><button class="icbtn" id="download"><span data-icon="download"></span>Export CSV</button></div>
+    <div class="scroll"><table><thead><tr><th>Time (IST)</th><th>Udder °C</th><th>Milk °C</th><th id="ecHeading">EC mS/cm</th><th>Activity /100</th><th id="classification">Demo risk</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="flex split" id="pager"><small id="page"></small><div class="flex"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+  </section>
+  <footer class="flex split"><span>DairySense · Bovine mastitis monitoring prototype</span><span>For demonstration only. A veterinarian must confirm any diagnosis.</span></footer>
+</main>
+<dialog id="help">
+  <div class="flex split"><h2>How this prototype works</h2><form method="dialog"><button>Close</button></form></div>
+  <p><b>Simulation</b> generates fictional samples every two seconds. Auto cycle changes the scenario every 20 seconds. Choose a level to hold it or pause to inspect a sample.</p>
+  <p>The browser counts four illustrative conditions.</p>
+  <ul><li>Udder temperature above 38 °C</li><li>Milk temperature above 37.2 °C</li><li>Simulated EC above 6 mS/cm</li><li>Activity below 25 out of 100</li></ul>
+  <p>Zero flags gives Low, one gives Medium and two or more give High. These demonstration rules have no clinical validation or predictive accuracy claim.</p>
+  <p><b>Firebase Live</b> reads Cow 101 from your ESP32. Current readings require an active scan and a sample less than 30 seconds old. The TDS V1.0 water-based estimate cannot establish milk conductivity for diagnosis. Live mode shows equipment status only.</p>
+  <p>History holds up to 120 samples per view. Export before leaving simulation to keep a copy.</p>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+  tag:'M3 3h9l9 9-9 9-9-9Z M7 7h1v1H7Z',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.3',
+  radio:'M3 8a14 14 0 0 1 18 0M6 12a9 9 0 0 1 12 0M9 16a5 5 0 0 1 6 0M12 20v-.3',
+  pause:'M8 5v14M16 5v14',play:'M6 4v16l13-8Z',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  temp:'M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 9v8m6-12h2m-2 4h1',
+  drop:'M12 2C10 6 4.5 11 4.5 15a7.5 7.5 0 0 0 15 0C19.5 11 14 6 12 2ZM8 15q0 3 3 3',
+  bolt:'M13 2 4 14h7l-1 8 10-13h-8Z',
+  pulse:'M2 12h5l3-9 4 18 3-9h5',check:'M4 12l5 5L20 6',
+  alert:'M12 3 1.8 21h20.4ZM12 9v5m0 3v.1'
+};
+const icon=name=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon));
+const metrics=[
+  ['udderTemperature','Udder temperature','°C','temp','#d46638','#fff0e8','DS18B20'],
+  ['milkTemperature','Milk temperature','°C','drop','#3479ce','#eaf3ff','DS18B20'],
+  ['ec','Milk EC','mS/cm','bolt','#8462bf','#f3edff','TDS V1.0'],
+  ['activityScore','Activity','/100','pulse','#11896b','#e3f7ef','MPU6050']
+];
+const colors={Low:['#15744f','#e6f6ed'],Medium:['#995607','#fff2d8'],High:['#b73730','#ffebe8'],Info:['#366e94','#ebf4fc']};
+const valid=x=>typeof x==='number'&&Number.isFinite(x);
+const fmt=(v,i)=>valid(v)?v.toFixed(i===2?2:1):'—';
+const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+const day=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short'});
+const timestamp=t=>valid(t)&&t>0&&t<8640000000000000;
+const time=t=>timestamp(t)?clock.format(t):'—';
+const stamp=t=>timestamp(t)?day.format(t)+' · '+time(t):'—';
+const set=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value};
+let demo=true,paused=false,step=0,range=60,page=0,rows=[],current=null,subscribers=[],revision=0,connected=false,error='',historyError='',pending=false;
+let points=[],chartKeys=[],lastEventText='',readable=false;
+const rfid='5500856B4C';
+function belongs(p){
+  return p && typeof p==='object' && (p.cowId==null || String(p.cowId)==='101')
+    && (p.rfid==null || String(p.rfid).toUpperCase()===rfid);
+}
+function reading(p,i){
+  if(!p || p.hasReading===false || p.active===false || (i===3&&!p.collarOnline))return null;
+  const v=p[metrics[i][0]];
+  if(!valid(v) || (i<2 && (v< -55||v>125||v===85)) || (i>=2 && v<0) || (i===3&&v>100))return null;
+  return v;
+}
+// These rules are used exclusively with the generator below.
+function assess(p){
+  if(!demo || !p)return null;
+  const flags=[];
+  if(p.udderTemperature>38)flags.push('udder temperature');
+  if(p.milkTemperature>37.2)flags.push('milk temperature');
+  if(p.ec>6)flags.push('simulated EC');
+  if(p.activityScore<25)flags.push('low activity');
+  return {flags,level:flags.length===0?'Low':flags.length===1?'Medium':'High'};
+}
+function sample(k,t){
+  const auto=['Low','Medium','High','Medium','Low','High'];
+  const choice=$('scenario').value;
+  const level=choice==='auto'?auto[Math.floor(k/10)%auto.length]:choice;
+  const high=level==='High',mid=level==='Medium',wave=Math.sin(k*.52),jitter=Math.sin(k*2.44);
+  const p={updatedAt:t,cowId:101,rfid,active:true,hasReading:true,collarOnline:true,
+    udderTemperature:(high?38.85:mid?38.35:37.45)+wave*.21+jitter*.06,
+    milkTemperature:(high?37.65:36.62)+Math.sin(k*.47)*.28+jitter*.06,
+    ec:(high?6.42:5.18)+Math.cos(k*.41)*.25+Math.sin(k*2)*.07,
+    activityScore:(high?16:mid?46:69)+Math.sin(k*.61)*6+jitter*2};
+  return p;
+}
+function addSample(){
+  current=sample(step++,Date.now());
+  rows.push(current);rows=rows.slice(-120);
+  render();
+}
+function state(){
+  if(demo)return paused?'Simulation paused':'Simulated data';
+  if(error)return error;
+  if(pending)return 'Connecting to Firebase…';
+  if(!connected)return 'Firebase disconnected';
+  if(!current)return 'Waiting for Cow 101';
+  if(!belongs(current))return 'Cow ID or RFID mismatch';
+  if(current.active!==true)return 'Scan RFID for Cow 101';
+  if(current.hasReading!==true)return 'Waiting for a sensor sample';
+  const t=current.updatedAt,age=Date.now()-t;
+  if(!timestamp(t)||age< -5000)return 'Check the device timestamp';
+  if(age>=30000)return 'Reading expired';
+  return 'Firebase connected';
+}
+function cardSetup(){
+  metrics.forEach(([key,label,unit,name,color,wash],i)=>{
+    const el=document.createElement('button');
+    el.className='panel metric';el.id='card'+i;el.title='View '+label.toLowerCase()+' trend';
+    el.style.cssText='--tint:'+color+';--wash:'+wash;
+    el.innerHTML='<span class="label flex"><span class="tile">'+icon(name)+'</span><span id="label'+i+'">'+label+'</span></span>'+
+      '<span class="flex split valrow"><span class="read"><span id="v'+i+'"></span><span class="unit">'+unit+'</span></span>'+
+      '<canvas class="spark" aria-hidden="true" id="spark'+i+'"></canvas></span><span class="caption" id="caption'+i+'"></span>';
+    el.onclick=()=>{$('metric').value=key;draw();$('trends').scrollIntoView({block:'nearest'})};
+    $('cards').append(el);$('metric').add(new Option(label,key));
+  });
+}
+function showRisk(status){
+  const a=assess(current);
+  $('gauge').hidden=!demo;
+  set('assessment',demo?'Mastitis risk estimate':'Sensor status');
+  if(demo){
+    const n=a.flags.length;
+    $('needle').style.transform='rotate('+({Low:-59,Medium:0,High:59}[a.level])+'deg)';
+    set('risk',a.level);$('risk').style.color=colors[a.level][0];
+    set('explain',n?n===1?'One reading crossed its demo limit. Check '+a.flags[0]+'.':n+' of 4 demo flags · '+a.flags.join(', ')+'.':'All four simulated readings are within the demo limits.');
+    set('basis','Illustrative rules only · No clinical diagnosis');
+  }else{
+    const missing=readable?metrics.filter((m,i)=>reading(current,i)===null).length:4;
+    set('risk',!readable?'Waiting for data':missing?'Partial readings':'Receiving data');
+    $('risk').style.color=readable&&!missing?colors.Low[0]:colors.Medium[0];
+    set('explain',!readable?status:missing?missing+' of 4 sensor values are unavailable.':'ESP32 readings are updating for Cow 101.');
+    set('basis','Live risk scoring is disabled. TDS V1.0 provides a water-based estimate only.');
+  }
+}
+function alerts(status){
+  const events=[];
+  if(demo){
+    for(let i=rows.length-1;i>=0&&events.length<3;i--){
+      const p=rows[i],a=assess(p);
+      if(i && a.level===assess(rows[i-1]).level)continue;
+      const desc=a.flags.length?a.flags.join(', '):'All demo values within limits';
+      events.push([a.level,a.level==='Low'?'check':'alert',a.level+' demo risk',desc[0].toUpperCase()+desc.slice(1),p.updatedAt]);
+    }
+  }else{
+    if(!readable)events.push(['Medium','radio',status,'Waiting for a fresh, active RFID reading.']);
+    if(readable){
+      if(current.buzzer)events.push(['High','alert','Hardware buzzer active','Check the receiver.',current.updatedAt]);
+      if(!current.collarOnline)events.push(['Medium','radio','Collar offline','Check the ESP-NOW transmitter.']);
+      if(reading(current,0)==null||reading(current,1)==null)events.push(['Medium','temp','Temperature missing','Check both DS18B20 probes.']);
+      events.push(['Info','bolt','TDS V1.0',reading(current,2)==null?'No EC estimate available.':'Estimated EC is excluded from live risk scoring.']);
+      if(typeof current.monitorStatus==='string')events.push(['Info','info','Receiver status',current.monitorStatus.slice(0,90)]);
+    }
+    if(historyError)events.push(['Medium','info','History unavailable',historyError]);
+  }
+  const signature=JSON.stringify(events);
+  if(signature===lastEventText)return;
+  lastEventText=signature;$('events').replaceChildren();
+  for(const [level,name,title,desc,t] of events){
+    const el=document.createElement('div');el.className='event';
+    el.innerHTML='<span class="tile">'+icon(name)+'</span><div><b></b><small></small></div><time></time>';
+    el.firstChild.style.color=colors[level][0];el.firstChild.style.background=colors[level][1];
+    el.querySelector('b').textContent=title;el.querySelector('small').textContent=desc;
+    el.lastChild.textContent=t?time(t):'';$('events').append(el);
+  }
+}
+function render(){
+  const status=state();
+  readable=demo||status==='Firebase connected';
+  const p=readable?current:null;
+  $('status').style.color=readable?'#117753':'#995607';
+  set('status',status);set('updated',belongs(current)&&timestamp(current.updatedAt)?stamp(current.updatedAt)+' IST':'No recent sample');
+  set('source',demo?'Simulated cow':readable?'RFID active':'Registered cow');
+  $('collar').innerHTML=icon('radio')+(demo?'Simulated collar':!readable?'Awaiting scan / data':p.collarOnline?'Collar online':'Collar offline');
+  $('pause').innerHTML=icon(paused?'play':'pause')+(paused?'Resume':'Pause');
+  $('controls').hidden=!demo;$('retry').hidden=demo;
+  $('demo').setAttribute('aria-pressed',String(demo));$('live').setAttribute('aria-pressed',String(!demo));
+  set('alertSource',demo?'Simulation':'Equipment');set('label2',demo?'Milk EC':'Estimated EC');
+  $('metric').options[3].textContent=demo?'Milk EC':'Estimated EC';
+  metrics.forEach(([key,label,unit,name,color,wash,hardware],i)=>{
+    const v=reading(p,i);set('v'+i,fmt(v,i));
+    let caption=demo?'Simulated · '+(i===2?'Milk sample':hardware):!p?'No fresh data':v==null?'Unavailable':hardware;
+    if(i===2&&!demo&&p)caption='TDS V1.0 · '+(valid(p.ecRawMV)?Math.round(p.ecRawMV)+' mV':'No voltage')+(valid(p.tdsPPM)?' · '+Math.round(p.tdsPPM)+' ppm':'');
+    if(i===3&&!demo&&p&&!p.collarOnline)caption='Collar offline';
+    set('caption'+i,caption);
+  });
+  showRisk(status);alerts(status);draw();table();
+}
+// Canvas plots use sample timestamps. Missing readings break the line.
+function prepare(c){
+  const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,3);
+  c.width=Math.round(w*d);c.height=Math.round(h*d);
+  const ctx=c.getContext('2d');ctx.scale(d,d);
+  ctx.font='11px "Segoe UI",Arial,sans-serif';ctx.lineJoin='round';ctx.lineCap='round';
+  return {w,h,ctx};
+}
+function plot(el,data,keys,mini=false){
+  const {w,h,ctx}=prepare(el);
+  const vals=keys.flatMap(i=>data.map(p=>reading(p,i))).filter(valid);
+  ctx.fillStyle='#647b72';
+  if(!vals.length){
+    if(!mini){ctx.textAlign='center';ctx.fillText('No samples for this measurement',w/2,h/2)}
+    return;
+  }
+  const l=mini?2:42,r=w-(mini?2:24),top=mini?3:14,bottom=h-(mini?2:28);
+  const low=Math.min(...vals),high=Math.max(...vals);
+  const span=Math.max(high-low,keys[0]===3?2:.2);
+  const unit=Math.pow(10,Math.floor(Math.log10(span/4)));
+  const inc=[1,1.5,2,2.5,3,4,5,6,8,10,12,15].map(v=>v*unit).find(v=>v*4>=span*1.08);
+  const min=mini?low-span*.08:(low+high-4*inc)/2;
+  const max=mini?high+span*.08:min+4*inc;
+  const start=data[0].updatedAt,end=data[data.length-1].updatedAt;
+  const x=t=>start===end?r:l+(r-l)*(t-start)/(end-start);
+  const y=v=>bottom-(bottom-top)*(v-min)/(max-min);
+  if(!mini){
+    points=data.map(p=>({x:x(p.updatedAt),p}));chartKeys=keys;
+    ctx.textAlign='right';ctx.strokeStyle='#e3ebe6';ctx.setLineDash([4,4]);
+    for(let i=0;i<=4;i++){
+      const v=min+i*inc,py=y(v);
+      ctx.fillText(v.toFixed(inc<.2?2:1),l-9,py+4);
+      ctx.beginPath();ctx.moveTo(l,py);ctx.lineTo(r,py);ctx.stroke();
+    }
+    ctx.setLineDash([]);ctx.textAlign='center';
+    const ticks=end===start?0:w<450?2:5;
+    for(let j=0;j<=ticks;j++){
+      const t=ticks?start+(end-start)*j/ticks:end;
+      ctx.fillText(time(t),x(t),h-5);
+    }
+  }
+  for(const i of keys){
+    const color=metrics[i][4];
+    let segment=[];
+    const paint=()=>{
+      if(!segment.length)return;
+      const last=segment[segment.length-1];
+      ctx.strokeStyle=color;ctx.lineWidth=mini?1.8:2.4;
+      ctx.beginPath();segment.forEach(([px,py],k)=>k?ctx.lineTo(px,py):ctx.moveTo(px,py));ctx.stroke();
+      const fill=ctx.createLinearGradient(0,top,0,bottom);
+      fill.addColorStop(0,color+(mini?'36':'22'));fill.addColorStop(1,color+'00');
+      ctx.lineTo(last[0],bottom);ctx.lineTo(segment[0][0],bottom);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+      if(!mini){ctx.fillStyle=color;ctx.beginPath();ctx.arc(...last,3.6,0,2*Math.PI);ctx.fill()}
+      segment=[];
+    };
+    for(const p of data){const v=reading(p,i);if(v===null)paint();else segment.push([x(p.updatedAt),y(v)])}
+    paint();
+  }
+}
+function draw(){
+  $('tip').hidden=true;points=[];
+  const k=$('metric').value;
+  const keys=k==='temp'?[0,1]:[metrics.findIndex(m=>m[0]===k)];
+  $('legend').innerHTML=keys.map(i=>'<span><i class="swatch" style="background:'+metrics[i][4]+'"></i>'+$('label'+i).textContent+' '+metrics[i][2]+'</span>').join('')+'<span>Last '+Math.min(range,rows.length)+' samples</span>';
+  metrics.forEach((m,i)=>{
+    $('card'+i).classList.toggle('selected',k===m[0]);
+    plot($('spark'+i),readable?rows.slice(-24):[],[i],true);
+  });
+  plot($('chart'),rows.slice(-range),keys);
+}
+$('chart').onpointermove=e=>{
+  if(!points.length)return;
+  const x=e.clientX-$('chart').getBoundingClientRect().left;
+  const {p}=points.reduce((a,b)=>Math.abs(a.x-x)<Math.abs(b.x-x)?a:b);
+  const tip=$('tip');tip.hidden=false;
+  tip.textContent=stamp(p.updatedAt)+' IST\n'+chartKeys.map(i=>$('label'+i).textContent+'  '+fmt(reading(p,i),i)+' '+metrics[i][2]).join('\n');
+  tip.style.left=Math.max(0,Math.min(x+10,$('chart').clientWidth-tip.offsetWidth))+'px';
+};
+$('chart').onpointerleave=()=>$('tip').hidden=true;
+function table(){
+  const pages=Math.max(1,Math.ceil(rows.length/8));page=Math.max(0,Math.min(pages-1,page));
+  set('total',rows.length+(demo?' simulated samples':' Firebase records'));
+  set('classification',demo?'Demo risk':'Receiver status');set('ecHeading',demo?'EC mS/cm':'Est. EC mS/cm');
+  set('page','Page '+(page+1)+' of '+pages);
+  $('prev').disabled=page===0;$('next').disabled=page===pages-1;$('download').disabled=!rows.length;
+  $('rows').replaceChildren();
+  for(const p of rows.slice().reverse().slice(page*8,page*8+8)){
+    const tr=$('rows').insertRow();tr.insertCell().textContent=stamp(p.updatedAt);
+    metrics.forEach((m,i)=>tr.insertCell().textContent=fmt(reading(p,i),i));
+    const cell=tr.insertCell();
+    if(demo){
+      const risk=assess(p).level,b=document.createElement('span');b.className='pill';
+      b.style.color=colors[risk][0];b.style.background=colors[risk][1];b.textContent=risk;cell.append(b);
+    }else cell.textContent=String(p.monitorStatus||'—').slice(0,80);
+  }
+  if(!rows.length){const c=$('rows').insertRow().insertCell();c.colSpan=6;c.textContent=historyError||'No Firebase history received.'}
+}
+$('download').onclick=()=>{
+  const quote=v=>{
+    let s=String(v??'');
+    if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  };
+  const data=rows.map(p=>[demo?'simulation':'firebase',101,p.rfid||rfid,new Date(p.updatedAt).toISOString(),
+    ...metrics.map((m,i)=>reading(p,i)),demo?'simulated':'TDS estimate',p.ecRawMV,p.tdsPPM,
+    demo?assess(p).level:'',p.monitorStatus||'']);
+  const csv=['source,cowId,rfid,utc,udder_C,milk_C,ec_mS_cm,activity_100,ec_source,raw_mV,tds_ppm,demo_risk,receiver_status',
+    ...data.map(row=>row.map(quote).join(','))].join('\r\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='DairySense-101-'+(demo?'simulation':'firebase')+'.csv';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+// Firebase is loaded only when the user selects Live. No database writes.
+const firebaseConfig={
+  apiKey:'AIzaSyDUOavm2eBcSMFHF3D09eFY7JILeExf0BE',
+  authDomain:'project-42413.firebaseapp.com',
+  databaseURL:'https://project-42413-default-rtdb.asia-southeast1.firebasedatabase.app',
+  projectId:'project-42413',
+  appId:'1:471392424618:web:fc2782be05a4778b36b6d3'
+};
+let sdk,timeout;
+async function initFirebase(){
+  const root='https://www.gstatic.com/firebasejs/11.10.0/firebase-';
+  const [a,b,c]=await Promise.all(['app','auth','database'].map(name=>import(root+name+'.js')));
+  const app=a.getApps().length?a.getApp():a.initializeApp(firebaseConfig);
+  const auth=b.getAuth(app);
+  await b.signInAnonymously(auth);
+  return [c,c.getDatabase(app)];
+}
+function clearMode(isDemo){
+  revision++;clearTimeout(timeout);
+  subscribers.forEach(off=>off());subscribers=[];
+  rows=[];current=null;connected=false;pending=false;error='';historyError='';
+  demo=isDemo;paused=false;page=0;step=10;
+}
+function simulate(){
+  clearMode(true);
+  $('scenario').value='auto';
+  const t=Date.now();
+  for(let i=1;i<120;i++)rows.push(sample(i+10,t-(120-i)*2000));
+  step=130;addSample();
+}
+async function live(){
+  clearMode(false);
+  const id=revision;
+  pending=true;render();
+  timeout=setTimeout(()=>{
+    if(id===revision&&pending){pending=false;error='Connection timed out. Check your network.';render()}
+  },15000);
+  try{
+    const [dbApi,db]=await (sdk??=initFirebase().catch(e=>{sdk=null;throw e}));
+    if(id!==revision)return;
+    const listen=(ref,apply,isHistory=false)=>{
+      subscribers.push(dbApi.onValue(ref,s=>{
+        if(id!==revision)return;
+        apply(s.val());render();
+      },e=>{
+        if(id!==revision)return;
+        if(isHistory){historyError='Check Firebase history read permission.';rows=[]}
+        else{pending=false;error='Live read failed. Check Firebase permissions.';current=null}
+        render();
+      }));
+    };
+    listen(dbApi.ref(db,'.info/connected'),v=>{
+      connected=v===true;
+      if(connected){pending=false;if(error.startsWith('Connection timed'))error=''}
+    });
+    listen(dbApi.ref(db,'cows/101/live'),v=>current=v);
+    listen(dbApi.query(dbApi.ref(db,'cows/101/history'),dbApi.limitToLast(120)),v=>{
+      historyError='';
+      rows=Object.values(v||{}).filter(p=>belongs(p)&&timestamp(p.updatedAt)).sort((a,b)=>a.updatedAt-b.updatedAt).slice(-120);
+    },true);
+  }catch(e){
+    if(id!==revision)return;
+    pending=false;
+    error=String(e.code||'').startsWith('auth/')?'Firebase sign-in failed. Check anonymous authentication.':'Firebase unavailable. Check internet access and retry.';
+    render();
+  }
+}
+$('demo').onclick=()=>{if(!demo)simulate()};
+$('live').onclick=()=>{if(demo)live()};
+$('retry').onclick=live;
+$('pause').onclick=()=>{paused=!paused;render()};
+$('scenario').onchange=()=>{if(demo){page=0;step=10;addSample()}};
+$('details').onclick=()=>$('help').showModal();
+$('metric').onchange=draw;
+$('prev').onclick=()=>{page--;table()};$('next').onclick=()=>{page++;table()};
+document.querySelectorAll('#ranges button').forEach(b=>{
+  b.setAttribute('aria-label','Last '+b.textContent+' samples');
+  b.onclick=()=>{
+    range=Number(b.textContent);
+    document.querySelectorAll('#ranges button').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));
+    draw();
+  };
+});
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>{
+  document.querySelectorAll('nav a').forEach(n=>n.classList.toggle('active',a===n));
+  if(a.hash==='#overview'){window.scrollTo(0,0);return false}
+});
+window.addEventListener('resize',draw);
+cardSetup();simulate();
+setInterval(()=>{if(!demo)render();else if(!paused)addSample()},2000);
+</script>
+</body>
+</html>
